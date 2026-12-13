@@ -52,7 +52,8 @@ void Engine::input()
 
 			if (event.mouseButton.button == Mouse::Left)
 			{
-				for (int i = 0; i < 5; i++)
+				int count = rand() % 10 + 1;   // 1 to 10
+				for (int i = 0; i < count; i++)
 				{
 					int numPoints = rand() % 26 + 25;
 					Particle temp(m_Window, numPoints, click);

@@ -5,13 +5,17 @@ Particle::Particle(RenderTarget& target, int numPoints, Vector2i mouseClickPosit
 {
     m_ttl = TTL;
     m_numPoints = numPoints;
-    m_radiansPerSec = 0 + ((float)rand() / RAND_MAX) * (M_PI - 0);
+    m_radiansPerSec = 0 + ((float)rand() / RAND_MAX) * (5 * M_PI - 0);
+    if (rand() % 2 != 0)
+    {
+        m_radiansPerSec *= -1; //flips direction 50% time
+    }
     m_cartesianPlane.setCenter(0, 0);
     m_cartesianPlane.setSize(target.getSize().x, (-1.0) * target.getSize().y);
     m_centerCoordinate = target.mapPixelToCoords(mouseClickPosition, m_cartesianPlane);
     m_vx = rand() % (500 - 100 + 1) + 100;
     m_vy = rand() % (500 - 100 + 1) + 100;
-    m_color1 = Color::Green;
+    m_color1 = Color::White;
     m_color2 = Color(rand() % 256, rand() % 256, rand() % 256);
     float theta = ((float)rand() / RAND_MAX) * (M_PI / 2);
     float dTheta = 2 * M_PI / (numPoints - 1);
@@ -101,7 +105,7 @@ void Particle::draw(RenderTarget& target, RenderStates states) const
 
 bool Particle::almostEqual(double a, double b, double eps)
 {
-	return fabs(a - b) < eps;
+    return fabs(a - b) < eps;
 }
 
 void Particle::unitTests()
@@ -158,7 +162,7 @@ void Particle::unitTests()
         cout << "Failed." << endl;
     }
 
-    
+
     cout << "Testing Particles..." << endl;
     cout << "Testing Particle mapping to Cartesian origin..." << endl;
     if (m_centerCoordinate.x != 0 || m_centerCoordinate.y != 0)
@@ -200,7 +204,7 @@ void Particle::unitTests()
     bool scalePassed = true;
     for (int j = 0; j < initialCoords.getCols(); j++)
     {
-        if (!almostEqual(m_A(0, j), 0.5 * initialCoords(0,j)) || !almostEqual(m_A(1, j), 0.5 * initialCoords(1, j)))
+        if (!almostEqual(m_A(0, j), 0.5 * initialCoords(0, j)) || !almostEqual(m_A(1, j), 0.5 * initialCoords(1, j)))
         {
             cout << "Failed mapping: ";
             cout << "(" << initialCoords(0, j) << ", " << initialCoords(1, j) << ") ==> (" << m_A(0, j) << ", " << m_A(1, j) << ")" << endl;
